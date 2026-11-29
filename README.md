@@ -42,6 +42,21 @@ The generated markup looks like:
   miss Divi Theme Builder layouts. This is what guarantees tooltips never
   silently break on a specific category/template combination.
 
+## Divi Hacks legacy layer (v1.1.0)
+
+`assets/js/tbt-tooltip-legacy.js` + `assets/css/tbt-tooltip-legacy.css` let the
+Divi Hacks plugin be removed without editing old lessons:
+
+- Old tooltip pairs (`tooltip-trigger-N` on the word, a Text module with CSS
+  class `tooltip-content-N`) are converted into native TBT bubbles at page load.
+  The source modules are hidden.
+- The Divi Hacks blurb hover effects actually used on the site (4, 5, 10 —
+  effect 4 is the category badge in lesson headers) and its body overflow rule
+  are carried over verbatim.
+- Both files check for Divi Hacks' `divi-hacks-*` body classes and stay inactive
+  while that plugin is still active, and the bridge never runs in the Divi
+  Visual Builder.
+
 ## Files
 
 ```
@@ -52,6 +67,8 @@ tbt-tooltip/
     ├── css/tbt-tooltip.css            # frontend bubble styles
     ├── css/tbt-tooltip-admin.css      # generator page styles
     ├── js/tbt-tooltip.js              # tap support + edge repositioning
+    ├── js/tbt-tooltip-legacy.js       # Divi Hacks tooltip bridge
+    ├── css/tbt-tooltip-legacy.css     # Divi Hacks legacy styles
     └── js/tbt-tooltip-admin.js        # generator logic (all client-side)
 ```
 
