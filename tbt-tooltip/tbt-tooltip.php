@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TBT Tooltip
  * Description: Inline definition tooltips for The Blue Tree English lessons. Includes an admin generator (TBT → TBT Tooltip) that turns pasted lesson text into ready-to-use tooltip HTML for a Code block.
- * Version: 1.0.2
+ * Version: 1.1.0
  * Author: Mariusz Mirecki
  * Text Domain: tbt-tooltip
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'TBT_TOOLTIP_VERSION', '1.0.2' );
+define( 'TBT_TOOLTIP_VERSION', '1.1.0' );
 define( 'TBT_TOOLTIP_URL', plugin_dir_url( __FILE__ ) );
 define( 'TBT_TOOLTIP_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -67,6 +67,29 @@ function tbt_tooltip_enqueue_assets() {
     wp_enqueue_script(
         'tbt-tooltip-js',
         TBT_TOOLTIP_URL . 'assets/js/tbt-tooltip.js',
+        array(),
+        TBT_TOOLTIP_VERSION,
+        true
+    );
+
+    /*
+     * Divi Hacks legacy layer: converts old tooltip-trigger-N /
+     * tooltip-content-N pairs into native TBT tooltips and keeps the
+     * Divi Hacks blurb effects used in lesson headers. Both files switch
+     * themselves off while Divi Hacks is still active (they check its
+     * body classes), so loading them unconditionally is safe and lets
+     * Divi Hacks be deactivated without touching ~80 lessons.
+     */
+    wp_enqueue_style(
+        'tbt-tooltip-legacy-css',
+        TBT_TOOLTIP_URL . 'assets/css/tbt-tooltip-legacy.css',
+        array( 'tbt-tooltip-css' ),
+        TBT_TOOLTIP_VERSION
+    );
+
+    wp_enqueue_script(
+        'tbt-tooltip-legacy-js',
+        TBT_TOOLTIP_URL . 'assets/js/tbt-tooltip-legacy.js',
         array(),
         TBT_TOOLTIP_VERSION,
         true
